@@ -3,6 +3,7 @@ from flask_migrate import Migrate
 from flask_login import LoginManager
 import os
 from .models import db, User, Category
+from werkzeug.security import generate_password_hash
 
 login_manager = LoginManager()
 migrate = Migrate()
@@ -11,6 +12,7 @@ _db_initialized = False
 
 
 def seed_categories():
+    """إدراج التصنيفات الـ 14 إذا كانت فارغة"""
     if Category.query.count() > 0:
         return
     cats = [
@@ -32,19 +34,48 @@ def seed_categories():
     for name_ar, name_en, slug in cats:
         db.session.add(Category(name_ar=name_ar, name_en=name_en, slug=slug))
     db.session.commit()
+    print("✅ تم إنشاء التصنيفات الـ 14")
+
+
+def ensure_admin():
+    """إنشاء حساب المسؤول تلقائياً إذا لم يكن موجوداً"""
+    admin = User.query.filter_by(is_admin=True).first()
+    if not admin:
+        admin = User(
+            username='admin',
+            email='admin@roshna.sa',
+            password_hash=generate_password_hash('Roshna@2026!'),
+            phone='+966500000000',
+            city='Bisha',
+            is_admin=True,
+            is_active=True,
+            commission_acknowledged=True,
+            terms_accepted=True
+        )
+        db.session.add(admin)
+        db.session.commit()
+        print("=" * 60)
+        print("🔐 تم إنشاء حساب المسؤول تلقائياً:")
+        print(f"   البريد الإلكتروني: admin@roshna.sa")
+        print(f"   كلمة المرور: Roshna@2026!")
+        print("=" * 60)
+    else:
+        print(f"✅ حساب المسؤول موجود: {admin.email}")
 
 
 def ensure_db():
-    """تهيئة الجداول والتصنيفات عند أول طلب فقط"""
+    """تهيئة قاعدة البيانات عند أول طلب"""
     global _db_initialized
     if _db_initialized:
         return
     try:
         db.create_all()
         seed_categories()
+        ensure_admin()
         _db_initialized = True
+        print("✅ تم تهيئة قاعدة البيانات بنجاح")
     except Exception as e:
-        print(f"[DB] تعذر التهيئة: {e}")
+        print(f"⚠️ تعذر تهيئة قاعدة البيانات: {e}")
 
 
 def create_app():
