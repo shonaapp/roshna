@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>محادثة: {{ listing.title_ar }}</h2>
+<div class="messages-list">
+    {% for msg in msgs %}
+    <div class="message {{ 'sent' if msg.sender_id == current_user.id else 'received' }}">
+        <p>{{ msg.content }}</p>
+        <small>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    </div>
+    {% endfor %}
+</div>
+
+<form method="POST" class="message-form">
+    <div class="quick-replies">
+        {% for reply in quick_replies %}
+            <button type="button" onclick="document.querySelector('textarea').value='{{ reply }}'">{{ reply }}</button>
+        {% endfor %}
+    </div>
+    <textarea name="content" placeholder="اكتب رسالتك..." required></textarea>
+    <button type="submit">إرسال</button>
+</form>
+{% endblock %}

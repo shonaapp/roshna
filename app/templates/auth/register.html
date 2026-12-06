@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-form">
+    <h2>إنشاء حساب جديد</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="اسم المستخدم" required>
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+        <input type="tel" name="phone" placeholder="رقم الجوال" required>
+        <input type="password" name="password" placeholder="كلمة المرور" required>
+
+        <label class="checkbox-label">
+            <input type="checkbox" name="commission_acknowledged" required>
+            أقر وأتعهد بسداد عمولة التطبيق (1%) عند بيع أي سلعة
+        </label>
+
+        <label class="checkbox-label">
+            <input type="checkbox" name="terms_accepted" required>
+            أوافق على الشروط والأحكام وسياسة الخصوصية
+        </label>
+
+        <button type="submit">تسجيل</button>
+    </form>
+</div>
+{% endblock %}

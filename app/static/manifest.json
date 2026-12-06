@@ -1,0 +1,11 @@
+{
+  "name": "روشنا - منصة البيع والشراء في بيشة",
+  "short_name": "روشنا",
+  "description": "منصة البيع والشراء الأولى في بيشة",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "ar",
+  "dir": "rtl"
+}

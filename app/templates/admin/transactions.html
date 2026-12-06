@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>مراجعة إيصالات العمولة</h2>
+{% for t in transactions %}
+<div class="transaction-review">
+    <p><strong>الرقم المرجعي:</strong> {{ t.reference_code }}</p>
+    <p><strong>المبلغ:</strong> {{ t.commission_amount }} ريال</p>
+    <p><strong>الحالة:</strong> {{ t.status }}</p>
+    {% if t.receipt_image_url %}
+        <img src="{{ t.receipt_image_url }}" alt="إيصال" style="max-width:300px">
+    {% endif %}
+    {% if t.status == 'pending' %}
+    <form method="POST" action="{{ url_for('admin.review_transaction', id=t.id) }}">
+        <input type="text" name="notes" placeholder="ملاحظات (اختياري)">
+        <button type="submit" name="action" value="approve">✓ تأكيد</button>
+        <button type="submit" name="action" value="reject">✗ رفض</button>
+    </form>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

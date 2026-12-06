@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>لوحة تحكم المسؤول</h2>
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>المستخدمون</h3>
+        <p>{{ stats.total_users }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>الإعلانات النشطة</h3>
+        <p>{{ stats.active_listings }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>المبيعات</h3>
+        <p>{{ stats.sold_listings }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>إجمالي العمولات المؤكدة</h3>
+        <p>{{ stats.total_commission_amount }} ريال</p>
+    </div>
+    <div class="stat-card">
+        <h3>عمولات معلقة</h3>
+        <p>{{ stats.pending_commissions }}</p>
+    </div>
+</div>
+
+<div class="admin-links">
+    <a href="{{ url_for('admin.transactions') }}" class="btn">مراجعة الإيصالات</a>
+    <a href="{{ url_for('admin.users') }}" class="btn">إدارة المستخدمين</a>
+    <a href="{{ url_for('admin.settings') }}" class="btn">الإعدادات</a>
+    <a href="{{ url_for('admin.export_backup') }}" class="btn">تصدير نسخة احتياطية</a>
+</div>
+{% endblock %}

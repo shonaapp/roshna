@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>إعدادات النظام</h2>
+<form method="POST" class="form">
+    <label>رقم الحساب البنكي:</label>
+    <input type="text" name="bank_account" value="{{ settings.get('bank_account', '') }}">
+
+    <label>الآيبان:</label>
+    <input type="text" name="iban" value="{{ settings.get('iban', '') }}">
+
+    <label>نسبة العمولة (%):</label>
+    <input type="number" name="commission_rate" value="{{ settings.get('commission_rate', '1') }}" step="0.01">
+
+    <button type="submit">حفظ</button>
+</form>
+{% endblock %}

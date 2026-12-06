@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>🏪 مرحباً بك في روشنـا</h1>
+    <p>منصة البيع والشراء الأولى في بيشة</p>
+    <div class="search-box">
+        <form action="{{ url_for('listings.index') }}" method="GET">
+            <input type="text" name="search" placeholder="ابحث عن سلعة...">
+            <button type="submit">بحث</button>
+        </form>
+    </div>
+</div>
+
+<div class="categories-grid">
+    <h2>التصنيفات الرئيسية</h2>
+    <div class="grid">
+        <a href="{{ url_for('listings.index', category=1) }}" class="card">📱 الإلكترونيات</a>
+        <a href="{{ url_for('listings.index', category=2) }}" class="card">🏠 المنزل والحديقة</a>
+        <a href="{{ url_for('listings.index', category=3) }}" class="card">🚗 المركبات</a>
+        <a href="{{ url_for('listings.index', category=4) }}" class="card">👕 الملابس</a>
+        <a href="{{ url_for('listings.index', category=5) }}" class="card">👶 مستلزمات الأطفال</a>
+        <a href="{{ url_for('listings.index', category=6) }}" class="card">🎮 الألعاب والهوايات</a>
+    </div>
+</div>
+
+<div class="recent-listings">
+    <h2>أحدث الإعلانات</h2>
+    <div class="grid">
+        {% for listing in recent_listings %}
+        <div class="listing-card">
+            {% if listing.images %}
+                <img src="{{ listing.images[0] }}" alt="{{ listing.title_ar }}">
+            {% endif %}
+            <h3>{{ listing.title_ar }}</h3>
+            <p class="price">{{ listing.price }} ريال</p>
+            <a href="{{ url_for('listings.view', id=listing.id) }}">عرض التفاصيل</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>إضافة إعلان جديد</h2>
+<form method="POST" enctype="multipart/form-data" class="form">
+    <input type="text" name="title_ar" placeholder="عنوان الإعلان" required>
+    <textarea name="description_ar" placeholder="الوصف" required></textarea>
+    <input type="number" name="price" placeholder="السعر" step="0.01" required>
+
+    <select name="category_id" required>
+        <option value="">اختر الفئة</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name_ar }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="listing_type" required>
+        <option value="sale">معروض للبيع</option>
+        <option value="purchase">مطلوب للشراء</option>
+    </select>
+
+    <input type="text" name="district" placeholder="الحي في بيشة">
+    <input type="text" name="custom_location" placeholder="موقع مخصص (اختياري)">
+
+    <label><input type="checkbox" name="delivery_available"> يتوفر توصيل داخل بيشة</label>
+    <label><input type="checkbox" name="pickup_available" checked> الاستلام من الموقع</label>
+    <label><input type="checkbox" name="hide_phone"> إخفاء رقم الجوال</label>
+
+    <input type="file" name="images" multiple accept="image/*">
+
+    <button type="submit">نشر الإعلان</button>
+</form>
+{% endblock %}

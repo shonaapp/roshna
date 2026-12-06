@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>عمولاتي (1%)</h2>
+{% if transactions %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>الرقم المرجعي</th>
+            <th>سعر البيع</th>
+            <th>العمولة</th>
+            <th>الحالة</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.reference_code }}</td>
+            <td>{{ t.sale_price }} ريال</td>
+            <td>{{ t.commission_amount }} ريال</td>
+            <td>
+                <span class="status-{{ t.status }}">
+                    {{ 'قيد المراجعة' if t.status == 'pending' else ('مؤكد' if t.status == 'approved' else 'مرفوض') }}
+                </span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p>لا توجد معاملات</p>
+{% endif %}
+{% endblock %}

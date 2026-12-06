@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>المستخدمون</h2>
+<table class="table">
+    <thead>
+        <tr><th>الاسم</th><th>البريد</th><th>الحالة</th><th>إجراء</th></tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ 'نشط' if u.is_active else 'معطل' }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('admin.toggle_user', id=u.id) }}">
+                    <button type="submit">{{ 'تعطيل' if u.is_active else 'تفعيل' }}</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>الرسائل</h2>
+{% if convos %}
+    {% for convo in convos %}
+    <div class="message-preview">
+        <a href="{{ url_for('messages.conversation', listing_id=convo.listing_id) }}">
+            محادثة إعلان #{{ convo.listing_id }} - آخر رسالة: {{ convo.last.strftime('%Y-%m-%d %H:%M') }}
+        </a>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>لا توجد رسائل</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="listing-detail">
+    {% if listing.images %}
+        <img src="{{ listing.images[0] }}" alt="{{ listing.title_ar }}" class="main-image">
+    {% endif %}
+
+    <h1>{{ listing.title_ar }}</h1>
+    <p class="price">{{ listing.price }} ريال</p>
+    <p>{{ listing.description_ar }}</p>
+
+    <div class="seller-info">
+        <h3>البائع: {{ listing.seller.username }}</h3>
+        {% if listing.seller.is_verified_seller %}
+            <span class="verified-badge">✓ بائع موثوق</span>
+        {% endif %}
+        {% if not listing.seller.hide_phone %}
+            <p>📞 {{ listing.seller.phone }}</p>
+        {% endif %}
+    </div>
+
+    {% if current_user.is_authenticated and current_user.id != listing.seller_id %}
+        <a href="{{ url_for('messages.conversation', listing_id=listing.id) }}" class="btn">مراسلة البائع</a>
+    {% endif %}
+
+    {% if current_user.is_authenticated and current_user.id == listing.seller_id and listing.status == 'active' %}
+        <form action="{{ url_for('listings.mark_sold', id=listing.id) }}" method="POST" class="sold-form">
+            <input type="number" name="sold_price" placeholder="سعر البيع النهائي" required>
+            <button type="submit">تسجيل البيع</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>دفع عمولة البيع (1%)</h2>
+<div class="transaction-details">
+    <p><strong>سعر البيع:</strong> {{ listing.sold_price }} ريال</p>
+    <p><strong>العمولة المستحقة (1%):</strong> {{ (listing.sold_price * 0.01)|round(2) }} ريال</p>
+    <p><strong>رقم الحساب البنكي:</strong> {{ bank_account }}</p>
+    <p><strong>الآيبان:</strong> {{ iban }}</p>
+    <p class="note">⚠️ اكتب الرقم المرجعي <code>RSH-XXXX</code> في وصف التحويل البنكي</p>
+</div>
+
+<form method="POST" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="bank_account" value="{{ bank_account }}">
+    <input type="hidden" name="iban" value="{{ iban }}">
+    <label>ارفق إيصال التحويل:</label>
+    <input type="file" name="receipt" accept="image/*" required>
+    <button type="submit">رفع الإيصال</button>
+</form>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>الإعلانات</h2>
+<div class="filters">
+    <form method="GET">
+        <input type="text" name="search" placeholder="بحث..." value="{{ request.args.get('search', '') }}">
+        <select name="category">
+            <option value="">كل الفئات</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name_ar }}</option>
+            {% endfor %}
+        </select>
+        <select name="type">
+            <option value="">الكل</option>
+            <option value="sale">للبيع</option>
+            <option value="purchase">مطلوب للشراء</option>
+        </select>
+        <button type="submit">تصفية</button>
+    </form>
+</div>
+
+<div class="listings-grid">
+    {% for listing in listings.items %}
+    <div class="listing-card">
+        {% if listing.images %}
+            <img src="{{ listing.images[0] }}" alt="{{ listing.title_ar }}">
+        {% endif %}
+        <h3>{{ listing.title_ar }}</h3>
+        <p class="price">{{ listing.price }} ريال</p>
+        <span class="badge">{{ 'للبيع' if listing.listing_type == 'sale' else 'مطلوب' }}</span>
+        <a href="{{ url_for('listings.view', id=listing.id) }}">عرض</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if listings.has_prev or listings.has_next %}
+<div class="pagination">
+    {% if listings.has_prev %}
+        <a href="?page={{ listings.prev_num }}">السابق</a>
+    {% endif %}
+    <span>صفحة {{ listings.page }} من {{ listings.pages }}</span>
+    {% if listings.has_next %}
+        <a href="?page={{ listings.next_num }}">التالي</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
