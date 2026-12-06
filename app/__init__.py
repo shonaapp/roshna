@@ -7,9 +7,10 @@ from .models import db, User, Category
 login_manager = LoginManager()
 migrate = Migrate()
 
+_db_initialized = False
+
 
 def seed_categories():
-    """إدراج التصنيفات الـ 14 إذا كانت فارغة"""
     if Category.query.count() > 0:
         return
     cats = [
@@ -33,12 +34,29 @@ def seed_categories():
     db.session.commit()
 
 
+def ensure_db():
+    """تهيئة الجداول والتصنيفات عند أول طلب فقط"""
+    global _db_initialized
+    if _db_initialized:
+        return
+    try:
+        db.create_all()
+        seed_categories()
+        _db_initialized = True
+    except Exception as e:
+        print(f"[DB] تعذر التهيئة: {e}")
+
+
 def create_app():
     app = Flask(__name__)
 
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-secret-key')
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+        'pool_pre_ping': True,
+        'pool_recycle': 300,
+    }
 
     db.init_app(app)
     migrate.init_app(app, db)
@@ -60,6 +78,10 @@ def create_app():
     app.register_blueprint(messages_bp)
     app.register_blueprint(transactions_bp)
     app.register_blueprint(admin_bp, url_prefix='/admin')
+
+    @app.before_request
+    def init_db_once():
+        ensure_db()
 
     @app.route('/')
     def index():
@@ -86,9 +108,5 @@ def create_app():
             'current_lang': lang,
             'direction': 'rtl' if lang == 'ar' else 'ltr'
         }
-
-    with app.app_context():
-        db.create_all()
-        seed_categories()
 
     return app
